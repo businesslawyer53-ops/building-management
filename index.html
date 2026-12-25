@@ -1,1 +1,70 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سامانه مدیریت ساختمان</title>
+<style>
+body{font-family:Tahoma;background:#f1f4f8;margin:0;color:#263445}
+header{background:#17365d;color:white;padding:22px;text-align:center}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:white;padding:18px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+h2{font-size:18px}
+input,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:7px}
+button{background:#17365d;color:white;border:0}
+.info{color:#526579}
+</style>
+</head>
+<body>
+<header>
+<h2>سامانه مدیریت ساختمان</h2>
+<p>پنل اطلاع‌رسانی و حسابداری ساختمان</p>
+</header>
+<main>
+<div class="card">
+<h2>وضعیت مالی ساختمان</h2>
+<p>شارژ ماهانه: ۱,۰۰۰,۰۰۰ تومان</p>
+<p>سال مالی: ۱۴۰۵</p>
+</div>
+<div class="card">
+<h2>اطلاعات واحدها</h2>
+<div id="units">هنوز اطلاعات واحدها ثبت نشده است.</div>
+</div>
+<div class="card">
+<h2>ورود مدیر ساختمان</h2>
+<input id="pass" type="password" placeholder="رمز مدیر">
+<button onclick="login()">ورود به پنل مدیریت</button>
+<p id="message" class="info"></p>
+</div>
+<div id="admin" class="card" hidden>
+<h2>ثبت واحد جدید</h2>
+<input id="unit" placeholder="شماره واحد">
+<input id="owner" placeholder="نام مالک یا ساکن">
+<button onclick="addUnit()">ثبت واحد</button>
+</div>
+</main>
+<script>
+let units=JSON.parse(localStorage.getItem('units')||'[]');
+function show(){
+document.getElementById('units').innerHTML=
+units.length?units.map(u=>'واحد '+u.unit+' - '+u.owner).join('<br>'):
+'هنوز اطلاعات واحدها ثبت نشده است.';
+}
+function login(){
+document.getElementById('message').innerText=
+'این نسخه آزمایشی است؛ ورود امن مدیر در نسخه نهایی راه‌اندازی می‌شود.';
+}
+function addUnit(){
+let unit=document.getElementById('unit').value;
+let owner=document.getElementById('owner').value;
+if(!unit||!owner)return;
+units.push({unit,owner});
+localStorage.setItem('units',JSON.stringify(units));
+show();
+}
+show();
+</script>
+</body>
+</html>
+
